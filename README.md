@@ -1,27 +1,11 @@
-# Powen's blog
+# Blog
 
-用 [Astro](https://astro.build/) 做的部落格，放在 Cloudflare Workers：<https://blog.powenn.workers.dev>
-
-## 本機執行
-
-需要 Node 22.23.4 以上。
-
-```bash
-npm install
-npm run dev       # 看得到草稿，沒有留言
-npm run preview   # 和正式網站一樣，有留言
-```
+Astro 靜態部落格，部署在 Cloudflare Workers。
 
 ## 寫文章
 
-在 `src/content/posts` 新增 `.md`，格式參考 `_hello.md`。
+在 `src/content/posts` 新增 `.md` 或 `.mdx`，格式見 `_hello.md`（底線開頭的檔案不會出現在網站上）。
 
-## 部署
+### 升級
 
-推到 `main` 就會自動部署，也可以執行 `npm run deploy`。
-
-留言用 [Twikoo](https://twikoo.js.org/)，管理密碼這樣設定：
-
-```bash
-npx wrangler secret put TWIKOO_ADMIN_PASSWORD
-```
+`package.json` 的 `twikoo` 和 `worker/twikoo/build.sh` 的版本要一起改，再執行 `bash worker/twikoo/build.sh`（需要 Node 26 以上）。
