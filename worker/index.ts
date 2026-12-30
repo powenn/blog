@@ -15,10 +15,10 @@ const DEFAULTS = {
   SITE_NAME: SITE.title,
   SITE_URL: SITE.url,
   MASTER_TAG: '作者',
-  COMMENT_PLACEHOLDER: '不用登入，信箱可以不填',
+  COMMENT_PLACEHOLDER: '無需登入',
   // 留言前面顯示文件圖示，不用頭像。指到自己的網域，信箱的雜湊就不會送到別的網站
   GRAVATAR_CDN: new URL(SITE.url).host,
-  DISPLAYED_FIELDS: 'nick,mail,link',
+  DISPLAYED_FIELDS: 'nick,mail',
   REQUIRED_FIELDS: 'nick',
   SHOW_IMAGE: 'false',
   SHOW_EMOTION: 'false',
