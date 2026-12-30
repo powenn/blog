@@ -12,6 +12,6 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/comments"]
   },
-  // 留言資料庫，第一次部署時會自動建立
-  "d1_databases": [{ "binding": "DB", "database_name": "blog-comments" }]
+  // 留言資料庫
+  "d1_databases": [{ "binding": "DB", "database_name": "blog-comments", "database_id": "53cbdeea-20be-4d39-8550-31a5fca14ffd" }]
 }
