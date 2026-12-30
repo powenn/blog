@@ -40,3 +40,13 @@ export function countTags(posts: Post[]): [string, number][] {
   for (const tag of posts.flatMap((p) => p.data.tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'));
 }
+
+/** 內文開頭的純文字，給列表上抽出來的那張紙用 */
+export const excerpt = (post: Post) =>
+  (post.body ?? '')
+    .replace(/```[\s\S]*?```|!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^#+ .*$|[*`>]|^- /gm, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 180);

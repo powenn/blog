@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/desk.css';
 import { SITE, NAV } from '../config';
 import type { MarkdownHeading } from 'astro';
 import Icon from '../components/Icon.astro';
@@ -41,7 +42,7 @@ const isCurrent = (href: string) =>
   href === '/#posts' ? path === '/' || path.startsWith('/posts/') : path.startsWith(href);
 ---
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={SITE.lang} data-page={article && 'post'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -95,5 +96,6 @@ const isCurrent = (href: string) =>
         <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
+    <script>import '../scripts/desk';</script>
   </body>
 </html>

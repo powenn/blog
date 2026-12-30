@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { groupByYear, postThumb, postUrl, type Post } from '../lib/posts';
+import { excerpt, groupByYear, postThumb, postUrl, type Post } from '../lib/posts';
 import FormattedDate from './Date.astro';
 import Icon from './Icon.astro';
 interface Props { posts: Post[] }
@@ -18,7 +18,7 @@ const years = groupByYear(Astro.props.posts);
             <a href={postUrl(post)}>
               <span class="pic">
                 {thumb && <Image src={thumb} alt="" width={640} />}
-                <Icon name="doc" size={54} />
+                <span class="page"><b>{post.data.title}</b>{excerpt(post)}</span>
               </span>
               <span class="icon"><Icon name="doc" /></span>
               <span class="text">
@@ -60,9 +60,18 @@ const years = groupByYear(Astro.props.posts);
   :global(:root[data-view='grid']) a { display: flex; flex-direction: column; }
   :global(:root[data-view='grid']) .text { flex: none; }
   :global(:root[data-view='grid']) .icon, :global(:root[data-view='grid']) .desc { display: none; }
-  .pic { display: grid; place-items: center; aspect-ratio: 16 / 10; margin-bottom: 0.75rem; border-radius: 8px; overflow: hidden; background: var(--panel); }
-  .pic :global(img) { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; }
-  .pic :global(img + svg) { display: none; }
-  :global(:root[data-view='grid']) a:is(:hover, :focus-visible) .pic { outline: 3px solid var(--select); }
+  .pic { position: relative; aspect-ratio: 4 / 3; margin-bottom: 1.1rem; }
+  /* 一疊紙：最上面是封面或內文，下面兩張在滑過時攤開 */
+  .pic :global(img), .page, .pic::before, .pic::after { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; background: var(--sheet); box-shadow: 0 0 0 1px var(--edge); transition: transform 0.45s var(--spring); }
+  .pic::before, .pic::after { content: ''; }
+  .pic :global(img), .page { z-index: 1; object-fit: cover; object-position: 50% 30%; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .page { overflow: hidden; padding: 1.1rem 1.2rem; color: var(--sheet-text); font-size: 0.8rem; line-height: 1.75; }
+  .page b { margin-bottom: 0.4rem; color: var(--sheet-ink); font-size: 0.95rem; line-height: 1.45; }
+  .pic :global(img + .page) { display: none; }
+  .pic::before { transform: rotate(1.2deg); }
+  .pic::after { transform: rotate(-1.4deg); }
+  :global(:root[data-view='grid']) a:is(:hover, :focus-visible, :active) .pic::before { transform: translate(5%, -3%) rotate(6deg); }
+  :global(:root[data-view='grid']) a:is(:hover, :focus-visible, :active) .pic::after { transform: translate(-5%, -2%) rotate(-6deg); }
+  :global(:root[data-view='grid']) a:is(:hover, :focus-visible) .pic :is(:global(img), .page) { transform: translateY(-5%) perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
   :global(:root[data-view='grid']) a:is(:hover, :focus-visible) b { color: var(--accent); }
 </style>

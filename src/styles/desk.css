@@ -1,0 +1,68 @@
+/* 翻檔案的互動：檔案夾會打開、底色跟著滑鼠走、換頁很快帶過。關掉動態效果時全部停用 */
+:root {
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sheet: light-dark(#ffffff, #eef2fb);
+  --sheet-ink: #101318;
+  --sheet-text: #4a5262;
+  --edge: light-dark(#c3c9d3, #6b7690);
+}
+
+/* 檔案夾：滑過或按下時，前片翻開、紙冒出來 */
+.i-folder { overflow: visible; }
+.i-folder path { transition: transform 0.35s var(--spring), fill 0.15s; transform-box: fill-box; transform-origin: 50% 100%; }
+.i-folder .back { fill: color-mix(in srgb, currentColor 72%, #14305f); }
+.i-folder .front { fill: currentColor; }
+.i-folder .sheet { fill: #fff; transform: translateY(0) scaleY(0.7); }
+a:is(:hover, :focus-visible, :active) > .i-folder .front { transform: scaleY(0.72) skewX(-16deg); }
+a:is(:hover, :focus-visible, :active) > .i-folder .sheet { transform: translateY(-4px) rotate(-4deg); }
+
+/* 跟著滑鼠滑動的底色 */
+.glides { position: relative; isolation: isolate; }
+.glides > .glide { position: absolute; z-index: -1; inset: 0 0 auto; margin: 0; background: var(--glide, var(--select)); opacity: 0; pointer-events: none; transition: transform 0.28s var(--out), height 0.28s var(--out), opacity 0.15s; }
+.glides > .glide.on { opacity: 1; }
+.glides a:is(:hover, :focus-visible):not([aria-current='page']) { background: none !important; }
+aside .glides { --glide: var(--panel); }
+
+/* 按鈕按下去會陷一點 */
+button, .dock a, .intro a { transition: scale 0.2s var(--spring), background-color 0.15s; }
+button:active, .dock a:active, .intro a:active { scale: 0.94; }
+
+/* 文章頁：內文不動，只有頂端的進度線和目錄 */
+[data-page='post'] header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--folder); transform-origin: 0 50%; animation-name: read; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); }
+@supports not (animation-timeline: scroll()) { [data-page='post'] header::after { display: none; } }
+@keyframes read { from { transform: scaleX(0); } }
+aside .toc { transition: color 0.2s, padding 0.3s var(--out); }
+aside nav .toc.toc[aria-current='true'] { padding-left: 1.75rem; background: none; color: var(--accent); font-weight: 500; }
+.more a { display: inline-block; transition: transform 0.3s var(--spring); }
+.more p:hover a { transform: translateX(8px); }
+
+/* 留言：滑過時文件圖示抬起來，新留言從上面放進來 */
+#twikoo .tk-comment > .tk-avatar { transition: transform 0.35s var(--spring); }
+#twikoo .tk-comment:hover:not(:has(.tk-replies .tk-comment:hover)) > .tk-avatar { transform: translateY(-4px) rotate(-10deg) scale(1.3); }
+#twikoo .tk-comment { animation: file-in 0.5s var(--out) backwards; }
+@keyframes file-in { from { opacity: 0; transform: perspective(900px) translateY(-28px) rotateX(-35deg); } }
+#twikoo .tk-submit { transition: border-color 0.2s, box-shadow 0.3s, transform 0.3s var(--out); }
+#twikoo .tk-submit:focus-within { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgb(10 16 30 / 0.5); }
+
+/* 換頁：舊的淡出，新的輕輕浮上來，頂部和底部不動。不支援的瀏覽器就直接換 */
+@view-transition { navigation: auto; }
+html:not([data-go]) { & header { view-transition-name: bar; } & footer { view-transition-name: foot; } & .dock { view-transition-name: dock; } }
+::view-transition-old(root) { animation: fade 0.1s linear both; }
+::view-transition-new(root) { animation: rise 0.22s var(--out) 0.06s both; }
+html[data-go='view']::view-transition-new(root) { animation-name: none; }
+html[data-go='view']::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: var(--out); }
+@keyframes fade { to { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+/* 深淺色：像翻頁一樣從右上掀開 */
+html[data-go='theme'] {
+  &::view-transition-old(root), &::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  &::view-transition-new(root) { animation: wipe 0.6s cubic-bezier(0.6, 0, 0.2, 1) both; }
+}
+@keyframes wipe { from { clip-path: polygon(100% 0, 100% 0, 100% 0); } to { clip-path: polygon(-110% 0, 100% 0, 100% 210%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page='post'] header::after { display: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
