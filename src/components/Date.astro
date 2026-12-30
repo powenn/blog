@@ -1,0 +1,12 @@
+---
+interface Props { date: Date; short?: boolean }
+const { date, short = false } = Astro.props;
+// frontmatter 的日期會以 UTC 解析，用 UTC 顯示才不會差一天
+const text = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'UTC',
+  year: short ? undefined : 'numeric',
+  month: short ? 'numeric' : 'long',
+  day: 'numeric',
+}).format(date);
+---
+<time datetime={date.toISOString().slice(0, 10)}>{text}</time>

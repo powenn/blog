@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="關於" description={`關於${SITE.author}`} crumbs={[{ label: '關於' }]}>
+  <div class="column prose">
+    <h1>關於</h1>
+    <p>待編輯 : )</p>
+  </div>
+</Base>

@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import { groupByYear, postThumb, postUrl, type Post } from '../lib/posts';
+import FormattedDate from './Date.astro';
+import Icon from './Icon.astro';
+interface Props { posts: Post[] }
+const years = groupByYear(Astro.props.posts);
+---
+{years.length === 0 && <p class="empty">還沒有文章。在 <code>src/content/posts</code> 新增一個 Markdown 檔就會出現在這裡。</p>}
+{years.map(([year, posts]) => (
+  <section>
+    <h2>{year}</h2>
+    <ul>
+      {posts.map((post) => {
+        const thumb = postThumb(post);
+        return (
+          <li>
+            <a href={postUrl(post)}>
+              <span class="pic">
+                {thumb && <Image src={thumb} alt="" width={640} />}
+                <Icon name="doc" size={54} />
+              </span>
+              <span class="icon"><Icon name="doc" /></span>
+              <span class="text">
+                <b>{post.data.title}{post.data.draft && '（草稿）'}</b>
+                <span class="desc">{post.data.description}</span>
+              </span>
+              <FormattedDate date={post.data.date} short />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+))}
+<style>
+  section + section { margin-top: 2.5rem; }
+  h2 { margin: 0; padding: 0 1.25rem 0.75rem; font-size: 1.25rem; font-weight: 700; color: var(--muted); }
+  .empty { padding: 0 1.25rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { color: var(--ink); }
+  b { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.55; }
+  .desc { display: block; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+  a :global(time) { flex: none; font-size: 0.95rem; line-height: 1.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  a:focus-visible { outline-offset: -3px; }
+
+  /* 清單 */
+  :global(:root:not([data-view='grid'])) ul { border-top: 1px solid var(--rule); }
+  :global(:root:not([data-view='grid'])) li { border-bottom: 1px solid var(--rule); }
+  :global(:root:not([data-view='grid'])) a { display: flex; gap: 0.9rem; padding: 0.8rem 1.25rem; }
+  :global(:root:not([data-view='grid'])) .pic { display: none; }
+  .icon { flex: none; padding-top: 0.2rem; }
+  .icon :global(svg) { display: block; }
+  .text { flex: 1; min-width: 0; }
+  :global(:root:not([data-view='grid'])) a:is(:hover, :focus-visible) { background: var(--select); color: #fff; }
+  :global(:root:not([data-view='grid'])) a:is(:hover, :focus-visible) .desc, :global(:root:not([data-view='grid'])) a:is(:hover, :focus-visible) :global(time) { color: #fff; }
+
+  /* 圖示格 */
+  :global(:root[data-view='grid']) ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 2.25rem 1.5rem; padding: 0.25rem 1.25rem 0; }
+  :global(:root[data-view='grid']) a { display: flex; flex-direction: column; }
+  :global(:root[data-view='grid']) .text { flex: none; }
+  :global(:root[data-view='grid']) .icon, :global(:root[data-view='grid']) .desc { display: none; }
+  .pic { display: grid; place-items: center; aspect-ratio: 16 / 10; margin-bottom: 0.75rem; border-radius: 8px; overflow: hidden; background: var(--panel); }
+  .pic :global(img) { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; }
+  .pic :global(img + svg) { display: none; }
+  :global(:root[data-view='grid']) a:is(:hover, :focus-visible) .pic { outline: 3px solid var(--select); }
+  :global(:root[data-view='grid']) a:is(:hover, :focus-visible) b { color: var(--accent); }
+</style>

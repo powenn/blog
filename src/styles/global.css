@@ -1,0 +1,104 @@
+@font-face { font-family: Ubuntu; font-weight: 400; font-display: swap; src: url('../assets/fonts/ubuntu-400.woff2') format('woff2'); }
+@font-face { font-family: Ubuntu; font-weight: 500; font-display: swap; src: url('../assets/fonts/ubuntu-500.woff2') format('woff2'); }
+@font-face { font-family: Ubuntu; font-weight: 700; font-display: swap; src: url('../assets/fonts/ubuntu-700.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light dark;
+  --top: 3.75rem; /* 頂部列高度 */
+  --foot: 3rem; /* 底部列高度 */
+  --dock: 0rem; /* 手機底部選單高度 */
+  --paper: light-dark(#ffffff, #22262f);
+  --bar: light-dark(#e9ebef, #171a21);
+  --panel: light-dark(#f1f3f6, #171a21);
+  --ink: light-dark(#101318, #ffffff);
+  --body: light-dark(#23272f, #dde2ec);
+  --muted: light-dark(#596170, #aab3c7);
+  --rule: light-dark(#d3d7de, #3a4050);
+  --accent: light-dark(#1a4fc0, #9dc0ff);
+  --folder: light-dark(#3f7be8, #8fbaff);
+  --select: #2563d9;
+  --doc: light-dark(#ffffff, #eef2fb);
+  --doc-line: light-dark(#7c8699, #6b7690);
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: calc(var(--top) + 1.5rem) 0 calc(var(--foot) + 1.5rem); }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--body);
+  font: 1rem/1.7 Ubuntu, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  overflow-wrap: anywhere; line-break: strict;
+}
+h1, h2, h3 { font-weight: 700; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.25rem); margin: 0; }
+::selection { background: var(--select); color: #fff; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent); text-decoration: none; }
+.i-folder { flex: none; color: var(--folder); }
+
+/* 視窗外框，頂部列固定在上方 */
+header {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  height: var(--top); padding: 0 1.25rem; background: var(--bar); border-bottom: 1px solid var(--rule);
+}
+.path { display: flex; align-items: center; gap: 0 0.75rem; min-width: 0; color: var(--muted); }
+.path a { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; flex: none; color: var(--muted); }
+.path a:hover { color: var(--accent); }
+.path .site { color: var(--ink); font-weight: 500; }
+.path .here { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window { flex: 1; display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+main { min-width: 0; padding-bottom: 4rem; }
+/* 底部列也固定，每一頁都在同一個位置 */
+footer { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 1.25rem; height: var(--foot); padding: 0 1.25rem; background: var(--bar); border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.95rem; }
+.dock { display: none; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; background: var(--paper); padding: 0.5rem 1rem; }
+
+/* 列表頁標題列，右邊放清單和圖示格切換 */
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 2rem 1.25rem 1.5rem; }
+/* 閱讀欄 */
+.column { max-width: 45.500rem; margin: 0 auto; padding: 3rem 1.500rem 0; }
+
+@media (max-width: 52rem) {
+  :root { --dock: 4.25rem; }
+  footer { position: static; }
+  .window { grid-template-columns: minmax(0, 1fr); }
+  .column { padding: 1.75rem 1.25rem 0; }
+  .dock { position: sticky; bottom: 0; z-index: 1; display: flex; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--bar); border-top: 1px solid var(--rule); }
+  .dock a { flex: 1; display: grid; place-items: center; min-height: 48px; border-radius: 9px; background: var(--rule); color: var(--ink); }
+  .dock a[aria-current] { background: var(--select); color: #fff; }
+}
+
+/* Markdown 內文 */
+.prose { font-size: 1.125rem; line-height: 1.9; }
+.prose > * { margin-block: 1.5rem 0; }
+.prose h2 { font-size: 1.5rem; margin-top: 3rem; }
+.prose h3 { font-size: 1.25rem; margin-top: 2.5rem; }
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.prose a:hover { text-decoration-thickness: 3px; }
+.prose img { border-radius: 6px; max-width: 100%; max-height: 40rem; width: auto; height: auto; }
+/* 同一段落放多張圖時並排；手機上改成左右滑動 */
+.prose p:has(> img + img) { display: flex; gap: 1rem; overflow-x: auto; }
+.prose p > img:not(:only-of-type) { flex: 1 0 13rem; width: 0; min-width: 0; object-fit: contain; }
+.prose ul, .prose ol { padding-left: 1.5em; }
+.prose li + li { margin-top: 0.25rem; }
+.prose h2 + *, .prose h3 + * { margin-top: 1rem; }
+/* 中文沒有真正的斜體，改用著重號 */
+.prose em { font-style: normal; text-emphasis: filled dot; text-emphasis-position: under right; }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--muted); color: var(--muted); }
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 3rem; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: 0.5rem 1.25rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
+code { font-family: var(--mono); font-size: 0.88em; }
+:not(pre) > code { background: var(--panel); padding: 0.15em 0.4em; border-radius: 3px; }
+pre { padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.95rem; overflow-x: auto; line-height: 1.65; overflow-wrap: normal; }
+pre.astro-code { background: var(--panel); }
+.astro-code, .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; padding: 0; margin: 0; }
+@media (max-width: 52rem) { .prose { font-size: 1.0625rem; line-height: 1.85; } }

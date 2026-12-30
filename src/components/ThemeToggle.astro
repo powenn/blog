@@ -1,0 +1,25 @@
+<button type="button" id="theme-toggle" aria-label="切換深淺色模式">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+  </svg>
+</button>
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const next = (root.dataset.theme ?? system) === 'dark' ? 'light' : 'dark';
+    // 選回和系統相同時，恢復跟隨系統
+    try {
+      if (next === system) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch {}
+    if (next === system) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    document.dispatchEvent(new Event('themechange'));
+  });
+</script>
+<style>
+  button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin: -0.5rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  button:hover { color: var(--accent); }
+</style>

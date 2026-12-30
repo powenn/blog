@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Landing from '../components/Landing.astro';
+import PostList from '../components/PostList.astro';
+import ViewToggle from '../components/ViewToggle.astro';
+import { getPosts } from '../lib/posts';
+const posts = await getPosts();
+---
+<Base crumbs={[{ label: '文章' }]}>
+  <Landing slot="top" />
+  <div class="head" id="posts"><h2>文章</h2><ViewToggle /></div>
+  <PostList posts={posts} />
+</Base>
+<style>
+  .head { scroll-margin-top: -1.5rem; }
+  h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.25rem); }
+</style>

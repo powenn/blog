@@ -1,0 +1,30 @@
+---
+import { COMMENTS_API } from '../config';
+import '../styles/comments.css';
+---
+{COMMENTS_API && (import.meta.env.DEV ? (
+  <p class="hint">留言要用 <code>npm run preview</code> 才看得到（這行只有本機看得到）。</p>
+) : (
+  <section class="comments" aria-label="留言">
+    <div id="twikoo" data-api={COMMENTS_API}></div>
+    <noscript>需要開啟 JavaScript 才能看到留言。</noscript>
+  </section>
+))}
+
+<script>
+  const holder = document.querySelector<HTMLElement>('#twikoo');
+  if (holder) {
+    // 快捲到留言區時才載入
+    new IntersectionObserver(async ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const { default: twikoo } = await import('twikoo');
+      twikoo.init({
+        envId: location.origin + holder.dataset.api,
+        el: '#twikoo',
+        lang: 'zh-TW',
+        localeBaseUrl: location.origin + '/twikoo',
+      });
+    }, { rootMargin: '600px' }).observe(holder);
+  }
+</script>

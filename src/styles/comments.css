@@ -1,0 +1,104 @@
+/* 留言區（Twikoo）。它的樣式在執行時才插入，選擇器都是 .twikoo 開頭，這裡用 #twikoo 蓋過去 */
+.comments { margin-top: 4rem; min-height: 16rem; }
+.hint { margin-top: 4rem; color: var(--muted); font-size: 0.9rem; }
+
+#twikoo { font-size: 1rem; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 1h9l5 5v15H4z' fill='%23fff' stroke='%237c8699'/%3E%3Cpath d='M7 10h8M7 13.5h8M7 17h5' stroke='%237c8699' stroke-width='1.5'/%3E%3C/svg%3E"); }
+#twikoo a, #twikoo .tk-ruser { color: var(--accent); }
+#twikoo button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+#twikoo ::placeholder { color: var(--muted); opacity: 1; }
+
+/* 輸入框：一個視窗，上面填資料，中間寫字，下面是工具列 */
+#twikoo .tk-submit { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--paper); }
+#twikoo .tk-submit .tk-avatar { display: none; }
+#twikoo .tk-submit .tk-col { min-width: 0; }
+#twikoo .tk-submit .tk-input__inner { border: 0; border-radius: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; }
+#twikoo .tk-submit .tk-input:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+#twikoo .tk-meta-input { margin: 0; border-bottom: 1px solid var(--rule); background: var(--bar); }
+#twikoo .tk-meta-input .tk-input + .tk-input { margin: 0; border-left: 1px solid var(--rule); }
+#twikoo .tk-meta-input .tk-input__inner { height: 46px; padding: 0 0.75rem 0 0.6rem; }
+#twikoo .tk-meta-input .tk-input-group__prepend { height: 46px; padding: 0 0 0 1rem; border: 0; background: none; color: var(--muted); font-size: 0.95rem; }
+#twikoo .tk-submit .tk-textarea .tk-input__inner { min-height: 8rem; padding: 0.9rem 1rem 1.9rem; line-height: 1.7; }
+#twikoo .tk-input__count { right: 1rem; bottom: 0.5rem; color: var(--muted); font-size: 0.85rem; }
+#twikoo .tk-row.actions { margin: 0; padding: 0.5rem; gap: 0.5rem; border-top: 1px solid var(--rule); background: var(--bar); }
+#twikoo .tk-submit-action-icon.__markdown { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; color: var(--muted); }
+#twikoo .tk-submit-action-icon.__markdown .tk-icon { width: 1.4rem; }
+#twikoo .tk-preview-container { margin: 0; padding: 0.9rem 1rem; border: 0; border-top: 1px solid var(--rule); border-radius: 0; line-height: 1.7; }
+
+#twikoo .tk-button { min-height: 44px; margin: 0; padding: 0 1.1rem; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 1rem; }
+#twikoo .tk-button:not(.is-disabled):is(:hover, :focus) { background: var(--rule); color: var(--ink); }
+#twikoo .tk-button--primary, #twikoo .tk-button--primary:not(.is-disabled):is(:hover, :focus) { background: var(--select); color: #fff; }
+#twikoo .tk-button--primary.is-disabled { background: var(--rule); color: var(--muted); opacity: 1; }
+
+/* 標題列，和文章列表一樣右邊放切換 */
+#twikoo .tk-comments-title { flex-wrap: wrap; margin: 2.5rem 0 0; padding-bottom: 0.75rem; border-bottom: 1px solid var(--rule); color: var(--ink); line-height: 1.4; }
+#twikoo .tk-comments-actions { gap: 0; margin-left: auto; font-weight: 400; }
+#twikoo .tk-comments-sort { gap: 0; margin: 0 0.5rem 0 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+#twikoo .tk-sort-item { height: 42px; padding: 0 0.85rem; color: var(--muted); font: inherit; font-size: 0.95rem; }
+#twikoo .tk-sort-item:hover { background: var(--panel); color: var(--ink); }
+#twikoo .tk-sort-item.__active { background: var(--select); color: #fff; }
+#twikoo .tk-icon.__comments { width: 44px; height: 44px; border-radius: 8px; box-shadow: none; color: var(--muted); }
+#twikoo .tk-icon.__comments:hover { background: var(--panel); color: var(--ink); }
+#twikoo .tk-icon.__comments.__active { background: var(--select); color: #fff; }
+#twikoo .tk-icon.__comments .tk-icon, #twikoo .tk-icon.__comments svg { width: 1.05rem; height: 1.05rem; }
+#twikoo .tk-comments-search { margin: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+#twikoo .tk-comments-search .tk-input__inner { height: 44px; border: 1px solid var(--rule); border-radius: 8px; font-size: 1rem; }
+#twikoo .tk-comments-no { color: var(--muted); }
+
+/* 留言：一列一則，前面是文件圖示，回覆往內縮 */
+#twikoo .tk-comment { margin: 0; padding: 0.9rem 0 1.1rem; gap: 0.9rem; word-break: normal; overflow-wrap: anywhere; }
+#twikoo .tk-comments-container > .tk-comment { border-bottom: 1px solid var(--rule); }
+#twikoo .tk-comment > .tk-avatar { width: 22px; height: 22px; margin: 0.7rem 0 0; border-radius: 0; background: var(--icon) center / contain no-repeat; }
+#twikoo .tk-comment > .tk-avatar > * { display: none; }
+#twikoo .tk-main > .tk-row { flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+#twikoo .tk-meta { min-height: 44px; align-items: center; gap: 0 0.75rem; }
+#twikoo .tk-nick, #twikoo .tk-nick strong { color: var(--ink); font-size: 1rem; font-weight: 600; }
+#twikoo a.tk-nick:hover strong { color: var(--accent); }
+#twikoo .tk-time { color: var(--muted); font-size: 0.9rem; }
+#twikoo .tk-tag { padding: 0 0.45em; border: 1px solid currentColor; border-radius: 4px; background: none; color: var(--accent); font-size: 0.85rem; line-height: 1.5; }
+#twikoo .tk-actions button { min-height: 44px; padding: 0 0.4rem; color: var(--accent); font-size: 0.9rem; }
+#twikoo .tk-action { margin: 0 -0.6rem 0 auto; }
+#twikoo .tk-action-link { justify-content: center; min-width: 44px; height: 44px; margin: 0; border-radius: 8px; color: var(--muted); }
+#twikoo .tk-action-link:hover { background: var(--panel); color: var(--ink); }
+#twikoo .tk-action-link.tk-liked, #twikoo .tk-action-link.tk-disliked { color: var(--accent); }
+#twikoo .tk-action-icon { color: inherit; }
+#twikoo .tk-action-count { font-size: 0.9rem; }
+#twikoo .tk-action-count:empty { display: none; }
+#twikoo .tk-content { margin: 0; line-height: 1.8; }
+#twikoo .tk-replies .tk-content { font-size: 1rem; }
+#twikoo .tk-content p { margin: 0.25rem 0 0; }
+#twikoo .tk-content img { max-width: 100%; }
+#twikoo .tk-content pre { margin: 0.75rem 0 0; padding: 0.75rem 1rem; background: var(--panel); font: 0.95rem/1.65 var(--mono); }
+#twikoo .tk-comment .tk-submit { margin: 0.9rem 0 0; }
+#twikoo .tk-replies .tk-comment { margin-top: 0.75rem; padding: 0.5rem 0 0; border-top: 1px solid var(--rule); }
+#twikoo .tk-expand { min-height: 44px; border-radius: 8px; color: var(--accent); font-size: 0.95rem; }
+#twikoo .tk-expand:hover { background: var(--panel); }
+#twikoo .tk-footer { color: var(--muted); font-size: 0.9rem; }
+#twikoo .tk-error { margin-top: 1rem; }
+#twikoo .tk-loading-spinner .path { stroke: var(--accent); }
+
+/* 管理面板 */
+#twikoo .tk-admin { background: var(--paper); color: var(--body); backdrop-filter: none; border: 1px solid var(--rule); border-radius: 8px; }
+#twikoo .tk-admin-close { color: var(--muted); }
+#twikoo .tk-admin .tk-tabs { border-bottom: 1px solid var(--rule); }
+#twikoo .tk-admin .tk-tab { margin-bottom: -1px; color: var(--muted); }
+#twikoo .tk-admin .tk-tab.__active { border-color: var(--accent); color: var(--ink); }
+#twikoo .tk-admin .tk-input__inner { height: 44px; border-color: var(--rule); color: var(--ink); font-size: 1rem; }
+#twikoo .tk-admin .tk-input-group__prepend, #twikoo .tk-admin .tk-input-group__append { height: 44px; border-color: var(--rule); background: var(--bar); font-size: 1rem; }
+#twikoo .tk-admin .tk-input-group__append .tk-button { border-radius: 0; }
+#twikoo .tk-admin select { appearance: auto; height: 44px; border-color: var(--rule); background: var(--paper); color: var(--ink); }
+#twikoo .tk-admin select option { background: var(--paper); color: var(--ink); }
+#twikoo .tk-admin-comment-item { border-color: var(--rule); }
+#twikoo .tk-admin-config-desc { color: var(--muted); font-size: 0.9rem; }
+#twikoo .tk-pagination-pager.__current { background: var(--select); }
+#twikoo .tk-admin .tk-avatar { display: none; }
+
+@media (max-width: 767px) {
+  #twikoo .tk-meta-input .tk-input + .tk-input { border: 0; border-top: 1px solid var(--rule); }
+}
+#twikoo .tk-admin :is(.tk-panel, .tk-login-title, .tk-login-msg, .tk-password .tk-input-group__prepend, .tk-panel-logout) { color: inherit; }
+#twikoo .tk-admin .tk-panel { padding: 1.25rem; }
+#twikoo .tk-admin .tk-panel-title { padding-right: 2.5rem; font-size: 1.25rem; font-weight: 700; }
+#twikoo .tk-admin .tk-tabs { gap: 1.25rem; overflow-x: auto; }
+#twikoo .tk-admin .tk-tab { flex: none; margin: 0 0 -1px; line-height: 44px; }
+#twikoo .tk-admin-actions, #twikoo .tk-admin-comment-filter { flex-wrap: wrap; gap: 0.5rem 0; }
+#twikoo .tk-admin-actions .tk-button { padding: 0 0.75rem; }

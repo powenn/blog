@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { countTags, getPosts, tagUrl } from '../../lib/posts';
+const tags = countTags(await getPosts());
+---
+<Base title="標籤" description="依標籤瀏覽所有文章" crumbs={[{ label: '標籤' }]}>
+  <div class="head"><h1>標籤</h1></div>
+  <ul>
+    {tags.map(([tag, count]) => <li><a href={tagUrl(tag)}><Icon name="folder" />{tag}<span>{count} 篇</span></a></li>)}
+  </ul>
+</Base>
+<style>
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  li { border-bottom: 1px solid var(--rule); }
+  a { display: flex; align-items: center; gap: 0.9rem; min-height: 56px; padding: 0.5rem 1.25rem; color: var(--ink); font-size: 1.125rem; }
+  span { margin-left: auto; font-size: 0.95rem; color: var(--muted); }
+  a:is(:hover, :focus-visible) { background: var(--select); color: #fff; outline-offset: -3px; }
+  a:is(:hover, :focus-visible) :is(span, :global(.i-folder)) { color: #fff; }
+</style>

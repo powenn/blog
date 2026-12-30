@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker 名稱，也會是預設網址的開頭：blog.<你的帳號>.workers.dev
+  "name": "blog",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // 只有留言會執行程式，其他網址都是 dist 裡的靜態檔案
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/comments"]
+  },
+  // 留言資料庫，第一次部署時會自動建立
+  "d1_databases": [{ "binding": "DB", "database_name": "blog-comments" }]
+}

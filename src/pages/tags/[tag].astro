@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import ViewToggle from '../../components/ViewToggle.astro';
+import { countTags, getPosts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return countTags(posts).map(([tag]) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+const { tag, posts } = Astro.props;
+---
+<Base title={`#${tag}`} description={`標籤「${tag}」的所有文章`} crumbs={[{ href: '/tags/', label: '標籤' }, { label: tag }]}>
+  <div class="head"><h1>{tag}</h1><ViewToggle /></div>
+  <PostList posts={posts} />
+</Base>

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="view" role="group" aria-label="文章排列方式">
+  <button type="button" data-set-view="list" aria-label="清單" title="清單"><Icon name="list" size={20} /></button>
+  <button type="button" data-set-view="grid" aria-label="圖示格" title="圖示格"><Icon name="grid" size={20} /></button>
+</div>
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-view]');
+  const sync = () => {
+    const view = root.dataset.view ?? 'list';
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.setView === view));
+  };
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const grid = b.dataset.setView === 'grid';
+      if (grid) root.dataset.view = 'grid';
+      else delete root.dataset.view;
+      try {
+        if (grid) localStorage.setItem('view', 'grid');
+        else localStorage.removeItem('view');
+      } catch {}
+      sync();
+    });
+  }
+  sync();
+</script>
+<style>
+  .view { display: flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  button:hover { color: var(--ink); background: var(--panel); }
+  button[aria-pressed='true'] { background: var(--select); color: #fff; }
+  button:focus-visible { outline-offset: -3px; }
+</style>

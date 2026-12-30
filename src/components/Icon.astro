@@ -1,0 +1,25 @@
+---
+interface Props { name: 'folder' | 'doc' | 'list' | 'grid'; size?: number }
+const { name, size = 22 } = Astro.props;
+---
+{name === 'folder' && (
+  <svg class="i-folder" width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
+    <path d="M1 5a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="currentColor" />
+  </svg>
+)}
+{name === 'doc' && (
+  <svg class="i-doc" width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
+    <path d="M4 1h9l5 5v15H4z" fill="var(--doc)" stroke="var(--doc-line)" />
+    <path d="M7 10h8M7 13.500h8M7 17h5" stroke="var(--doc-line)" stroke-width="1.500" />
+  </svg>
+)}
+{name === 'list' && (
+  <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
+    <path d="M3 5h16M3 11h16M3 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </svg>
+)}
+{name === 'grid' && (
+  <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
+    <path d="M3 3h6.500v6.500H3zM12.500 3H19v6.500h-6.500zM3 12.500h6.500V19H3zM12.500 12.500H19V19h-6.500z" fill="currentColor" />
+  </svg>
+)}
