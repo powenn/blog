@@ -14,13 +14,13 @@ const current = (on: boolean) => (on ? 'page' : undefined);
   <div class="shade"></div>
   <nav id="menu" aria-label="主選單" inert>
     <a href="/#posts" aria-current={current(inPosts)}><Icon name="folder" size={26} />文章<span>{posts.length}</span></a>
+    <a href="/about/" aria-current={current(path === '/about/')}><Icon name="folder" size={26} />關於</a>
     <a href="/tags/" aria-current={current(path === '/tags/')}><Icon name="folder" size={26} />標籤</a>
     <div class="sub">
       {countTags(posts).map(([tag, count]) => (
         <a href={tagUrl(tag)} aria-current={current(path === decodeURI(tagUrl(tag)))}><Icon name="folder" size={20} />{tag}<span>{count}</span></a>
       ))}
     </div>
-    <a href="/about/" aria-current={current(path === '/about/')}><Icon name="folder" size={26} />關於</a>
     {headings.length > 0 && (
       <div class="toc">
         <p>這篇文章</p>
