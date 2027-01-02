@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { homeImage, postImage } from '../../lib/og';
-import { getPosts, postPhoto } from '../../lib/posts';
+import { excerpt, getPosts, postPhotos } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -11,6 +11,6 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ props: { post } }) => {
-  const image = post ? await postImage({ ...post.data, photo: postPhoto(post) }) : await homeImage();
+  const image = post ? await postImage({ title: post.data.title, files: postPhotos(post), text: excerpt(post, 1500) }) : await homeImage();
   return new Response(new Uint8Array(image), { headers: { 'Content-Type': 'image/jpeg' } });
 };

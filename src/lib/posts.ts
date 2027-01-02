@@ -19,10 +19,11 @@ export function postThumb(post: Post): ImageMetadata | undefined {
   const src = post.body?.match(/!\[[^\]]*\]\((\.{1,2}\/[^)\s]+)/)?.[1];
   return src && post.filePath ? images[new URL(src, `file:///${post.filePath}`).pathname] : undefined;
 }
-/** 同一張圖在專案裡的原始檔路徑，產生分享預覽圖時用 */
-export function postPhoto(post: Post): string | undefined {
-  const thumb = postThumb(post);
-  return thumb && Object.keys(images).find((file) => images[file].src === thumb.src)?.slice(1);
+/** 文章裡所有圖的原始檔路徑，封面排第一，產生分享預覽圖時用 */
+export function postPhotos(post: Post): string[] {
+  const cover = Object.keys(images).filter((file) => images[file].src === post.data.cover?.src);
+  const body = [...(post.body ?? '').matchAll(/!\[[^\]]*\]\((\.{1,2}\/[^)\s]+)/g)].map(([, src]) => new URL(src, `file:///${post.filePath}`).pathname);
+  return [...new Set([...cover, ...body])].filter((file) => file in images).map((file) => file.slice(1));
 }
 
 export const postUrl = (post: Post) => `/posts/${post.id}/`;
@@ -46,12 +47,12 @@ export function countTags(posts: Post[]): [string, number][] {
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'));
 }
 
-/** 內文開頭的純文字，給列表上抽出來的那張紙用 */
-export const excerpt = (post: Post) =>
+/** 內文開頭的純文字，給列表上抽出來的那張紙和分享預覽圖用 */
+export const excerpt = (post: Post, length = 180) =>
   (post.body ?? '')
     .replace(/```[\s\S]*?```|!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/^#+ .*$|[*`>]|^- /gm, '')
+    .replace(/^#+ .*$|^\|.*$|[*`>]|^- /gm, '')
     .replace(/\s+/g, ' ')
     .trim()
-    .slice(0, 180);
+    .slice(0, length);
