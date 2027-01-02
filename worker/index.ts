@@ -1,9 +1,11 @@
 // 留言後端（Twikoo），和部落格放在同一個 Worker。其他網址照常交給靜態檔案。
+import { waitUntil } from 'cloudflare:workers';
 import { createHash, randomUUID } from 'node:crypto';
 import { COMMENTS_API, SITE } from '../src/config';
+import { notifyOwner, type Comment, type NotifyEnv } from './notify';
 import { D1Database, createCloudflareFunc } from './twikoo/server.js';
 
-interface Env {
+interface Env extends NotifyEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: object;
   /** 管理密碼。用 `npx wrangler secret put TWIKOO_ADMIN_PASSWORD` 設定 */
@@ -41,8 +43,11 @@ function createComments(env: Env): Handler {
     async getConfig() {
       return { ...DEFAULTS, ...(await super.getConfig()), ADMIN_PASS };
     }
-    async addComment(data: object) {
-      return super.addComment({ ...data, avatar: `${SITE.url}/favicon.svg` });
+    async addComment(data: Comment) {
+      const comment = await super.addComment({ ...data, avatar: `${SITE.url}/favicon.svg` });
+      // 登入管理面板後留的言，uid 就是管理權杖，自己留的言不用通知
+      if (md5(data.uid ?? '') !== ADMIN_PASS) waitUntil(notifyOwner(env, comment));
+      return comment;
     }
   }
   return createCloudflareFunc({ database: new Database(env.DB) });
