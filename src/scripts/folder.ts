@@ -41,7 +41,7 @@ precision mediump float; varying vec4 color;
 void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=color.a*smoothstep(.5,.35,d);gl_FragColor=vec4(color.rgb*a,a);}`;
 
 /** 每顆粒子在檔案夾上的位置、明暗，和屬於哪一片：0 前片、1 後片、2 到 5 是裡面的紙 */
-function folderPoints(count: number) {
+export function folderPoints(count: number) {
   const place = new Float32Array(count * 4), part = new Float32Array(count);
   const w = 2.5, top = 1.55, bottom = -1.75, front = 1.0, tab = 1.95, round = 0.22;
   const box = (x: number, y: number, half: number, y1: number, r = round) => {

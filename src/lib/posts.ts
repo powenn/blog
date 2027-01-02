@@ -19,6 +19,11 @@ export function postThumb(post: Post): ImageMetadata | undefined {
   const src = post.body?.match(/!\[[^\]]*\]\((\.{1,2}\/[^)\s]+)/)?.[1];
   return src && post.filePath ? images[new URL(src, `file:///${post.filePath}`).pathname] : undefined;
 }
+/** 同一張圖在專案裡的原始檔路徑，產生分享預覽圖時用 */
+export function postPhoto(post: Post): string | undefined {
+  const thumb = postThumb(post);
+  return thumb && Object.keys(images).find((file) => images[file].src === thumb.src)?.slice(1);
+}
 
 export const postUrl = (post: Post) => `/posts/${post.id}/`;
 /** 網址不能直接放 # / ?，所以 C# 的網址會是 /tags/Csharp/ */

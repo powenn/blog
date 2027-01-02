@@ -1,7 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import FormattedDate from '../../components/Date.astro';
 import Comments from '../../components/Comments.astro';
@@ -18,9 +18,8 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { post, newer, older } = Astro.props;
 const { title, description, date, updated, tags, cover, coverAlt } = post.data;
 const { Content, headings } = await render(post);
-const og = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }));
 ---
-<Base title={title} description={description} image={og?.src} article={{ published: date, updated, tags }}
+<Base title={title} description={description} image={`/og/posts/${post.id}.jpg`} article={{ published: date, updated, tags }}
   crumbs={[{ href: '/#posts', label: '文章' }, { label: title }]} headings={headings.filter((h) => h.depth === 2)}>
   <article class="column">
     <h1>{title}</h1>
