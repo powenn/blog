@@ -29,6 +29,10 @@ import { SITE } from '../config';
     .landing:not(.flat) { height: calc(var(--stage) + 90svh); }
     .landing:not(.flat) .stage { position: sticky; top: var(--top); z-index: 1; }
     .landing:not(.flat) .stage.done { visibility: hidden; }
+    /* iPhone 的 Safari 會把舞台裁在底部工具列上緣，工具列後面卻照樣露出頁面，
+       所以列表跟著舞台淡出才淡入，頁面底色也和舞台相同 */
+    .landing:not(.flat) ~ :global(.window) { opacity: var(--list, 1); }
+    :global(body:has(> .landing:not(.flat))) { background: var(--bar); }
     .landing:not(.flat) ~ :global(.window) { margin-top: calc(var(--top) - 100lvh); background: var(--paper); }
   }
   /* 文章很少時，也要能捲到列表貼齊頂部 */

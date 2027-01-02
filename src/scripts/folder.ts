@@ -69,6 +69,7 @@ export function folderPoints(count: number) {
 export function folder(section: HTMLElement) {
   const stage = section.querySelector<HTMLElement>('.stage')!;
   const intro = section.querySelector<HTMLElement>('.intro')!;
+  const title = intro.querySelector('h1')!;
   const canvas = section.querySelector('canvas')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl', { antialias: false });
@@ -116,7 +117,9 @@ export function folder(section: HTMLElement) {
     stage.style.setProperty('--open', String(open));
     intro.style.opacity = String(Math.max(0, 1 - open * 5));
     intro.inert = open > 0.15;
-    stage.style.opacity = String(1 - Math.min(1, Math.max(0, (open - 0.62) / 0.33)));
+    const list = Math.min(1, Math.max(0, (open - 0.62) / 0.33)); // 舞台淡出多少，列表就淡入多少
+    stage.style.opacity = String(1 - list);
+    document.documentElement.style.setProperty('--list', String(list));
     stage.classList.toggle('done', open > 0.95);
   };
   const tick = (now: number) => {
@@ -154,9 +157,15 @@ export function folder(section: HTMLElement) {
     const wide = innerWidth > 832;
     canvas.width = width * ratio; canvas.height = height * ratio;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    // 寬螢幕放右邊，手機放在標題上面。視窗窄的時候往後退，整個形狀才放得下
-    shift = wide ? [0.42, 0] : [0, 0.24];
-    camera = wide ? Math.max(9.5, 15.5 * (height / width)) : Math.max(11.5, 9.4 * (height / width));
+    // 寬螢幕放右邊。視窗窄的時候往後退，整個形狀才放得下
+    shift = [0.42, 0]; camera = Math.max(9.5, 15.5 * (height / width));
+    if (!wide) {
+      // 手機放在頂部列和標題的正中間。位置從標題量，舞台高度會隨 Safari 的工具列改變，不能拿來算
+      const room = Math.max(1, title.getBoundingClientRect().top - stage.getBoundingClientRect().top);
+      const unit = Math.min(width / 5.93, (room * 0.8) / 3.7); // 檔案夾寬 5、高 3.7，一單位是幾個像素
+      shift = [0, 1 - room / height];
+      camera = height / (2 * FOV * unit);
+    }
     gl.uniform1f(u.camera, camera); gl.uniform1f(u.aspect, width / height);
     gl.uniform1f(u.size, ratio * (wide ? height / 900 : 1));
     gl.uniform2f(u.shift, shift[0], shift[1]);
@@ -205,5 +214,6 @@ export function folder(section: HTMLElement) {
   }).observe(section);
   open = wanted(); if (open > 0) enter = 1; // 直接連到 /#posts 時不重播
   run(); paint();
-  new ResizeObserver(resize).observe(stage);
+  const watch = new ResizeObserver(resize);
+  watch.observe(stage); watch.observe(intro);
 }
