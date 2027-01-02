@@ -25,8 +25,8 @@ a:is(:hover, :focus-visible, :active) > .i-folder .sheet { transform: translateY
 aside .glides { --glide: var(--panel); }
 
 /* 按鈕按下去會陷一點 */
-button, .dock a, .intro a { transition: scale 0.2s var(--spring), background-color 0.15s; }
-button:active, .dock a:active, .intro a:active { scale: 0.94; }
+button, .intro a { transition: scale 0.2s var(--spring), background-color 0.15s; }
+button:active, .intro a:active { scale: 0.94; }
 
 /* 文章頁：內文不動，只有頂端的進度線和目錄 */
 [data-page='post'] header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--folder); transform-origin: 0 50%; animation-name: read; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); }
@@ -47,7 +47,7 @@ aside nav .toc.toc[aria-current='true'] { padding-left: 1.75rem; background: non
 
 /* 換頁：舊的淡出，新的輕輕浮上來，頂部和底部不動。不支援的瀏覽器就直接換 */
 @view-transition { navigation: auto; }
-html:not([data-go]) { & header { view-transition-name: bar; } & footer { view-transition-name: foot; } & .dock { view-transition-name: dock; } }
+html:not([data-go]) { & header { view-transition-name: bar; } & footer { view-transition-name: foot; } }
 ::view-transition-old(root) { animation: fade 0.1s linear both; }
 ::view-transition-new(root) { animation: rise 0.22s var(--out) 0.06s both; }
 html[data-go='view']::view-transition-new(root) { animation-name: none; }

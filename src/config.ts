@@ -9,11 +9,5 @@ export const SITE = {
   lang: 'zh-Hant-TW',
 };
 
-export const NAV = [
-  { href: '/#posts', label: '文章' },
-  { href: '/tags/', label: '標籤' },
-  { href: '/about/', label: '關於' },
-];
-
 /** 留言後端的路徑，由 worker/index.ts 處理。要關掉留言就改成空字串 */
 export const COMMENTS_API: string = '/api/comments';

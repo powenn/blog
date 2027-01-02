@@ -154,8 +154,8 @@ export function folder(section: HTMLElement) {
     const wide = innerWidth > 832;
     canvas.width = width * ratio; canvas.height = height * ratio;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    // 寬螢幕放右邊，手機放在標題下面。視窗窄的時候往後退，整個形狀才放得下
-    shift = wide ? [0.42, 0] : [0, -0.2];
+    // 寬螢幕放右邊，手機放在標題上面。視窗窄的時候往後退，整個形狀才放得下
+    shift = wide ? [0.42, 0] : [0, 0.24];
     camera = wide ? Math.max(9.5, 15.5 * (height / width)) : Math.max(11.5, 9.4 * (height / width));
     gl.uniform1f(u.camera, camera); gl.uniform1f(u.aspect, width / height);
     gl.uniform1f(u.size, ratio * (wide ? height / 900 : 1));

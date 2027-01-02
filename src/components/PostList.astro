@@ -74,4 +74,19 @@ const years = groupByYear(Astro.props.posts);
   :global(:root[data-view='grid']) a:is(:hover, :focus-visible, :active) .pic::after { transform: translate(-5%, -2%) rotate(-6deg); }
   :global(:root[data-view='grid']) a:is(:hover, :focus-visible) .pic :is(:global(img), .page) { transform: translateY(-5%) perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
   :global(:root[data-view='grid']) a:is(:hover, :focus-visible) b { color: var(--accent); }
+
+  @media (max-width: 52rem) {
+    h2 { padding-bottom: 0.6rem; font-size: 1.0625rem; }
+    /* 清單：標題用滿整行，說明最多兩行，日期放最下面 */
+    :global(:root:not([data-view='grid'])) a { flex-wrap: wrap; gap: 0.35rem 0.9rem; padding-block: 1rem; }
+    :global(:root:not([data-view='grid'])) .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 0.25rem; }
+    :global(:root:not([data-view='grid'])) a :global(time) { flex: 0 0 100%; padding-left: calc(22px + 0.9rem); font-size: 0.875rem; line-height: 1.5; }
+    /* 圖示格：一排兩個 */
+    :global(:root[data-view='grid']) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+    .pic { margin-bottom: 0.9rem; }
+    .page { padding: 0.7rem 0.75rem; font-size: 0.625rem; }
+    .page b { font-size: 0.75rem; }
+    :global(:root[data-view='grid']) .text b { font-size: 1rem; line-height: 1.45; }
+    :global(:root[data-view='grid']) a :global(time) { font-size: 0.875rem; }
+  }
 </style>

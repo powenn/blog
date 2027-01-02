@@ -6,7 +6,6 @@
   color-scheme: light dark;
   --top: 3.75rem; /* 頂部列高度 */
   --foot: 3rem; /* 底部列高度 */
-  --dock: 0rem; /* 手機底部選單高度 */
   --paper: light-dark(#ffffff, #22262f);
   --bar: light-dark(#e9ebef, #171a21);
   --panel: light-dark(#f1f3f6, #171a21);
@@ -45,6 +44,7 @@ header {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   height: var(--top); padding: 0 1.25rem; background: var(--bar); border-bottom: 1px solid var(--rule);
 }
+.tools { flex: none; display: flex; align-items: center; gap: 1rem; }
 .path { display: flex; align-items: center; gap: 0 0.75rem; min-width: 0; color: var(--muted); }
 .path a { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; flex: none; color: var(--muted); }
 .path a:hover { color: var(--accent); }
@@ -54,7 +54,6 @@ header {
 main { min-width: 0; padding-bottom: 4rem; }
 /* 底部列也固定，每一頁都在同一個位置 */
 footer { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 1.25rem; height: var(--foot); padding: 0 1.25rem; background: var(--bar); border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.95rem; }
-.dock { display: none; }
 .skip { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 3; background: var(--paper); padding: 0.5rem 1rem; }
 
@@ -64,13 +63,12 @@ footer { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: ce
 .column { max-width: 45.500rem; margin: 0 auto; padding: 3rem 1.500rem 0; }
 
 @media (max-width: 52rem) {
-  :root { --dock: 4.25rem; }
-  footer { position: static; }
+  /* 文章標題下面就有，路徑只留到「文章」 */
+  [data-page='post'] .path > :nth-last-child(-n + 2) { display: none; }
+  .head { padding: 1.5rem 1.25rem 1.25rem; }
+  footer { position: static; height: auto; min-height: var(--foot); padding-bottom: env(safe-area-inset-bottom); }
   .window { grid-template-columns: minmax(0, 1fr); }
   .column { padding: 1.75rem 1.25rem 0; }
-  .dock { position: sticky; bottom: 0; z-index: 1; display: flex; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--bar); border-top: 1px solid var(--rule); }
-  .dock a { flex: 1; display: grid; place-items: center; min-height: 48px; border-radius: 9px; background: var(--rule); color: var(--ink); }
-  .dock a[aria-current] { background: var(--select); color: #fff; }
 }
 
 /* Markdown 內文 */

@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
 import '../styles/desk.css';
-import { SITE, NAV } from '../config';
+import { SITE } from '../config';
 import type { MarkdownHeading } from 'astro';
 import Icon from '../components/Icon.astro';
+import Menu from '../components/Menu.astro';
 import Sidebar from '../components/Sidebar.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 
@@ -38,8 +39,6 @@ const jsonLd = article
       ...(imageUrl && { image: imageUrl }),
     }
   : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, url: Astro.site?.href, author };
-const isCurrent = (href: string) =>
-  href === '/#posts' ? path === '/' || path.startsWith('/posts/') : path.startsWith(href);
 ---
 <!doctype html>
 <html lang={SITE.lang} data-page={article && 'post'}>
@@ -83,7 +82,7 @@ const isCurrent = (href: string) =>
           <><span aria-hidden="true">/</span>{href ? <a href={href}>{label}</a> : <span class="here">{label}</span>}</>
         ))}
       </nav>
-      <ThemeToggle />
+      <div class="tools"><ThemeToggle /><Menu headings={headings} /></div>
     </header>
     <slot name="top" />
     <div class="window">
@@ -91,11 +90,6 @@ const isCurrent = (href: string) =>
       <main id="main"><slot /></main>
     </div>
     <footer>© {new Date().getFullYear()} {SITE.author} <a href="/rss.xml">RSS</a></footer>
-    <nav class="dock" aria-label="主選單">
-      {NAV.map(({ href, label }) => (
-        <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
-      ))}
-    </nav>
     <script>import '../scripts/desk';</script>
   </body>
 </html>

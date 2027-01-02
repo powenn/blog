@@ -30,15 +30,16 @@ import { SITE } from '../config';
     .landing:not(.flat) ~ :global(.window) { margin-top: calc(var(--top) - 100lvh); background: var(--paper); }
   }
   /* 文章很少時，也要能捲到列表貼齊頂部 */
-  .landing ~ :global(.window) { min-height: calc(100lvh - var(--top) - var(--foot) - var(--dock)); }
+  .landing ~ :global(.window) { min-height: calc(100lvh - var(--top) - var(--foot)); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
   .intro { position: absolute; left: max(5vw, 1.25rem); top: calc(50svh - (var(--top) + var(--foot)) / 2); translate: 0 -50%; pointer-events: none; }
   h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 4.75rem); font-weight: 500; line-height: 1.25; letter-spacing: 0.03em; white-space: nowrap; }
   a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 46px; margin-top: 1.75rem; padding: 0 1.4rem; border-radius: 8px; background: var(--select); color: #fff; font-size: 1.0625rem; font-weight: 500; }
   a:hover { background: #1c50b4; }
   @media (max-width: 52rem) {
-    .intro { top: 1.75rem; translate: none; }
+    /* 檔案夾在上，標題和按鈕在拇指按得到的下方 */
+    .intro { right: 1.25rem; left: 1.25rem; top: calc(100svh - var(--top) - 1.75rem - env(safe-area-inset-bottom)); translate: 0 -100%; }
     h1 { font-size: clamp(2rem, 11vw, 4rem); }
-    a { margin-top: 1rem; }
+    a { display: flex; justify-content: center; min-height: 52px; margin-top: 1.25rem; }
   }
 </style>
